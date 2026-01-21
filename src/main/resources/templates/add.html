@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>タスク追加</title>
+</head>
+<body>
+    <h1>新たなタスクを追加</h1>
+    
+    <form th:action="@{/add}" th:object="${todo}" method="post">
+        <div>
+            <label>タスク内容：</label>
+            <input type="text" th:field="*{content}" required />
+        </div>
+        <br>
+        <div>
+            <label>タスク担当：</label>
+            <input type="text" th:field="*{user}" />
+        </div>
+        <br>
+        <div>
+            <label>期限：</label>
+            <input type="date" th:field="*{deadline}" />
+        </div>
+        <br>
+        <button type="submit">保存する</button>
+        <a href="/"><button type="button">戻る</button></a>
+    </form>
+</body>
+</html>

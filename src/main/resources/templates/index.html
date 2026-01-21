@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>TODOアプリ</title>
+    <style>
+        table { border-collapse: collapse; width: 80%; margin-bottom: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #eee; }
+        button { padding: 8px 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>みんなのタスクボード</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>番号</th>
+                <th>ユーザー</th>
+                <th>期限</th>
+                <th>タスク内容</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="todo : ${todos}">
+                <td th:text="${todo.id}"></td>
+                <td th:text="${todo.user}"></td>
+                <td th:text="${todo.deadline}"></td>
+                <td th:text="${todo.content}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div>
+        <a th:href="@{/today}"><button>今日のタスクのみ表示</button></a>
+        <a th:href="@{/sort/deadline}"><button>期限が短い順でソート</button></a>
+        <a th:href="@{/add}"><button>新規タスク追加</button></a>
+    </div>
+</body>
+</html>
